@@ -2184,6 +2184,24 @@ class TournamentViewTests(TestCase):
                                    secure=True)
         self.assertEqual(response.status_code, 200)
 
+    def test_current_round_none(self):
+        """'Current round' for a tournament with no rounds"""
+        t = Tournament.objects.create(name='no_rounds',
+                                      start_date=self.t1.start_date,
+                                      end_date=self.t1.end_date,
+                                      round_scoring_system=R_SCORING_SYSTEMS[0].name,
+                                      tournament_scoring_system='Sum all round scores',
+                                      draw_secrecy=DrawSecrecy.SECRET,
+                                      is_published=True)
+        response = self.client.get(reverse('tournament_round', args=(t.pk,)),
+                                   secure=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'tournaments/no_current_round.html')
+        self.assertContains(response, 'No round is currently being played.')
+        self.assertContains(response, f'<a href="{t.get_absolute_url()}">Back to the tournament</a>', html=True)
+        # Clean up
+        t.delete()
+
     def test_game_image_not_logged_in(self):
         response = self.client.get(reverse('add_any_game_image',
                                            args=(self.t1.pk,)),

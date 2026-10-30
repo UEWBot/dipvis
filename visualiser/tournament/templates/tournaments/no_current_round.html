@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% blocktrans with tournament=tournament %}Current Round of {{ tournament }} - DipTV{% endblocktrans %}{% endblock title %}
+
+{% block content %}
+<h1><a href="{{ tournament.get_absolute_url }}">{{ tournament }}</a> {% trans "Current Round" %}</h1>
+<p>{% trans "No round is currently being played." %}</p>
+<p><a href="{{ tournament.get_absolute_url }}">{% trans "Back to the tournament" %}</a></p>
+{% endblock content %}

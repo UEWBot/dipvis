@@ -474,8 +474,7 @@ def tournament_round(request, tournament_id):
     if r:
         context = {'tournament': t, 'round': r}
         return render(request, 'rounds/detail.html', context)
-    # TODO There must be a better way than this
-    return HttpResponse("No round currently being played")
+    return render(request, 'tournaments/no_current_round.html', {'tournament': t})
 
 
 @permission_required('tournament.change_roundplayer')

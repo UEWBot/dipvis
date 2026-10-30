@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 11:12-0700\n"
+"POT-Creation-Date: 2026-10-30 11:42-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5646,6 +5646,7 @@ msgstr "Résumé de la partie"
 
 #: tournament/templates/tournaments/detail.html
 #: tournament/templates/tournaments/index.html
+#: tournament/templates/tournaments/no_current_round.html
 msgid "Current Round"
 msgstr "Ronde actuelle"
 
@@ -5996,6 +5997,24 @@ msgstr "Ajouter un tournoi"
 #| msgid "DipTV - %(tournament)s %(subject)s"
 msgid "%(tournament)s %(subject)s - DipTV"
 msgstr "DipTV - %(tournament)s %(subject)s"
+
+#: tournament/templates/tournaments/no_current_round.html
+#, fuzzy, python-format
+#| msgid "Round %(round)s Views"
+msgid "Current Round of %(tournament)s - DipTV"
+msgstr "Vue d'ensemble de la Ronde %(round)s"
+
+#: tournament/templates/tournaments/no_current_round.html
+#, fuzzy
+#| msgid "Round %(r_num)d of %(rounds)d is currently being played."
+msgid "No round is currently being played."
+msgstr "La ronde %(r_num)d de %(rounds)d est en cours."
+
+#: tournament/templates/tournaments/no_current_round.html
+#, fuzzy
+#| msgid "Top Board for the tournament"
+msgid "Back to the tournament"
+msgstr "Table Finale pour le tournoi"
 
 #: tournament/templates/tournaments/player_entry.html
 msgid "Player Data Entry"
