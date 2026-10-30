@@ -134,6 +134,16 @@ def tournament_simple(request, tournament_id, template, context={}):
 
 
 @require_safe
+def tournament_ticker(request, tournament_id):
+    """Redirect to the news ticker if the current round has games, otherwise to the background ticker"""
+    t = get_visible_tournament_or_404(tournament_id, request.user)
+    r = t.current_round()
+    if r and r.game_set.exists():
+        return HttpResponseRedirect(reverse('tournament_news_ticker', args=(t.id,)))
+    return HttpResponseRedirect(reverse('tournament_background_ticker', args=(t.id,)))
+
+
+@require_safe
 def tournament_scores(request,
                       tournament_id,
                       refresh=False,

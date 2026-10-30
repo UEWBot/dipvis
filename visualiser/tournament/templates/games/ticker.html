@@ -1,9 +1,0 @@
-{% load i18n %}
-<!DOCTYPE html>
-{% get_current_language as LANGUAGE_CODE %}
-<html lang="{{ LANGUAGE_CODE }}">
-<head>
-  <title>{% blocktrans with game=game.name %}Game {{ game }} Ticker - DipTV{% endblocktrans %}</title>
-  <meta http-equiv="refresh" content="0; url={% url 'game_news_ticker' tournament.id game.name %}">
-</head>
-</html>

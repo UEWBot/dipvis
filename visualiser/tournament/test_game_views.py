@@ -1460,8 +1460,8 @@ class GameViewTests(TestCase):
         response = self.client.get(reverse('game_ticker',
                                            args=(self.t1.pk, self.g1.name)),
                                    secure=True)
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'games/ticker.html')
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('game_news_ticker', args=(self.t1.pk, self.g1.name)))
 
     def test_draw_vote_not_logged_in(self):
         response = self.client.get(reverse('draw_vote',

@@ -72,6 +72,14 @@ def get_game_or_404(tournament, game_name):
 
 
 @require_safe
+def game_ticker(request, tournament_id, game_name):
+    """Redirect to the news ticker for the game"""
+    t = get_visible_tournament_or_404(tournament_id, request.user)
+    g = get_game_or_404(t, game_name)
+    return HttpResponseRedirect(reverse('game_news_ticker', args=(t.id, g.name)))
+
+
+@require_safe
 def game_simple(request, tournament_id, game_name, template):
     """Just render the specified template with the game"""
     t = get_visible_tournament_or_404(tournament_id, request.user)

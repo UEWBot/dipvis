@@ -2216,8 +2216,7 @@ class TournamentViewTests(TestCase):
         response = self.client.get(reverse('tournament_ticker',
                                            args=(self.t1.pk,)),
                                    secure=True)
-        self.assertContains(response, '<meta http-equiv="refresh"')
-        self.assertTemplateUsed(response, 'tournaments/ticker.html')
+        self.assertEqual(response.status_code, 302)
 
     def test_ticker_current_round_with_games_redirects_to_news(self):
         self.client.login(username=self.USERNAME3, password=self.PWORD3)
@@ -2227,8 +2226,8 @@ class TournamentViewTests(TestCase):
         response = self.client.get(reverse('tournament_ticker',
                                            args=(self.t2.pk,)),
                                    secure=True)
-        self.assertContains(response, expected_news_url)
-        self.assertTemplateUsed(response, 'tournaments/ticker.html')
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, expected_news_url)
 
     def test_ticker_current_round_with_no_games_redirects_to_background(self):
         t = Tournament.objects.create(name='ticker_no_games',
@@ -2251,8 +2250,8 @@ class TournamentViewTests(TestCase):
             response = self.client.get(reverse('tournament_ticker',
                                                args=(t.pk,)),
                                        secure=True)
-            self.assertContains(response, expected_background_url)
-            self.assertTemplateUsed(response, 'tournaments/ticker.html')
+            self.assertEqual(response.status_code, 302)
+            self.assertEqual(response.url, expected_background_url)
         finally:
             t.delete()
 
@@ -2271,8 +2270,8 @@ class TournamentViewTests(TestCase):
             response = self.client.get(reverse('tournament_ticker',
                                                args=(t.pk,)),
                                        secure=True)
-            self.assertContains(response, expected_background_url)
-            self.assertTemplateUsed(response, 'tournaments/ticker.html')
+            self.assertEqual(response.status_code, 302)
+            self.assertEqual(response.url, expected_background_url)
         finally:
             t.delete()
 
