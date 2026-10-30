@@ -590,12 +590,13 @@ class GameViewTests(TestCase):
                                 the_round=r,
                                 the_set=GameSet.objects.first())
         self.client.login(username=self.USERNAME1, password=self.PWORD1)
-        response = self.client.get(reverse('change_game',
-                                           args=(self.t1.pk, self.g1.name)),
-                                   secure=True)
+        url = reverse('change_game', args=(self.t1.pk, self.g1.name))
+        response = self.client.get(url, secure=True)
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, 'form-1')
         self.assertTemplateUsed(response, 'rounds/create_games.html')
+        # The form should be submitted back to this page, not the round's create_games page
+        self.assertContains(response, f'<form method="post" action="{url}">')
         # Clean up
         g.delete()
 
