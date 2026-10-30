@@ -1544,7 +1544,7 @@ class TournamentViewTests(TestCase):
                                    secure=True)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, '<p>There are no teams in this tournament.</p>', html=True)
-        self.assertNotContains(response, 'type="submit"')
+        self.assertNotContains(response, '<input type="submit"')
         self.t1.team_size = None
         self.t1.save(update_fields=['team_size'])
 
@@ -2274,6 +2274,28 @@ class TournamentViewTests(TestCase):
             self.assertEqual(response.url, expected_background_url)
         finally:
             t.delete()
+
+    def test_language_switcher(self):
+        url = reverse('tournament_detail', args=(self.t1.pk,))
+        response = self.client.get(url, secure=True)
+        self.assertContains(response, f'action="{reverse("set_language")}"')
+        self.assertContains(response, '<option value="en" lang="en" selected>English</option>', html=True)
+        self.assertContains(response, '<option value="fr" lang="fr">français</option>', html=True)
+        # Choosing French should stick for subsequent pages
+        response = self.client.post(reverse('set_language'),
+                                    {'language': 'fr', 'next': url},
+                                    secure=True)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, url)
+        response = self.client.get(url, secure=True)
+        self.assertContains(response, '<html lang="fr">')
+        self.assertContains(response, '<option value="fr" lang="fr" selected>français</option>', html=True)
+
+    def test_language_switcher_not_on_ticker(self):
+        response = self.client.get(reverse('tournament_background_ticker', args=(self.t1.pk,)),
+                                   secure=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, reverse('set_language'))
 
     def test_background_ticker(self):
         response = self.client.get(reverse('tournament_background_ticker',

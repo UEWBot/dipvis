@@ -27,6 +27,20 @@
   </div>
   <div id="footer">
     {% block footer %}<p>{% if not request.user.is_authenticated %}<a href="{% url 'login' %}?next={{ request.get_full_path }}">{% trans "login" %}</a>{% trans " Retrieved at " %}{% else %}{% blocktrans with user=request.user %}Retrieved by {{ user }} at {% endblocktrans %}{% endif %}{% now "SHORT_DATETIME_FORMAT" %}</p>{% endblock footer %}
+    {% block language_switcher %}
+      <form class="inline-form" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <label for="language-select">{% trans "Language" %}</label>
+        <select id="language-select" name="language">
+          {% get_available_languages as AVAILABLE_LANGUAGES %}
+          {% get_language_info_list for AVAILABLE_LANGUAGES as languages %}
+          {% for language in languages %}
+            <option value="{{ language.code }}" lang="{{ language.code }}"{% if language.code == LANGUAGE_CODE %} selected{% endif %}>{{ language.name_local }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">{% trans "Change" %}</button>
+      </form>
+    {% endblock language_switcher %}
   </div>
   {% block script %}{% endblock script %}
 </body>

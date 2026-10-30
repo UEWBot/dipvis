@@ -152,4 +152,4 @@ class EmptyFormsetTemplateTests(SimpleTestCase):
         html = render_to_string('tournaments/awards_form.html',
                                 {'tournament': SimpleNamespace(id=1), 'award_formsets': []})
         self.assertIn('<p>This tournament has no awards.</p>', html)
-        self.assertNotIn('type="submit"', html)
+        self.assertNotIn('<input type="submit"', html)

@@ -74,6 +74,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('backstabbr/', include(backstabbr_patterns)),
     path('game_scoring/', include(game_scoring_patterns)),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('players/', include(player_patterns)),
     path('tournaments/', include('tournament.urls')),
 ]
