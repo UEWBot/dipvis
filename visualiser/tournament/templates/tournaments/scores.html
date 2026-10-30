@@ -70,12 +70,12 @@
     {% endfor %}
     {% if tournament.in_progress %}
       <tr>
-        <td/>
-        <td/>
+        <td></td>
+        <td></td>
         {% for r in rounds %}
-	<td>{% if r.is_finished %}{% trans "Final" %}{% elif r.in_progress %}{% trans "Ongoing" %}{% endif %}</td>
+        <td>{% if r.is_finished %}{% trans "Final" %}{% elif r.in_progress %}{% trans "Ongoing" %}{% endif %}</td>
         {% endfor %}
-        <td/>
+        <td></td>
       </tr>
     {% endif %}
   </tbody>

@@ -14,8 +14,8 @@
     {{ hidden }}
   {% endfor %}
   {% for field in form.visible_fields %}
-    <p>{{ field.errors }}
-    {{ field.label_tag }}
+    {{ field.errors }}
+    <p>{{ field.label_tag }}
     {{ field }}
     {% if field.help_text %}<span class="helptext"{% if field.auto_id %} id="{{ field.auto_id }}_helptext"{% endif %}>{{ field.help_text|safe }}</span>{% endif %}</p>
   {% endfor %}

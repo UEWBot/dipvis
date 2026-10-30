@@ -48,6 +48,8 @@
         <dt>{{ pool.name }}:</dt>
         {% for g in pool.game_set.all %}
           <dd><a href="{{ g.get_absolute_url }}">{{ g.name}}</a> {% blocktrans with year=g.final_year %}Played {{ year }}.{% endblocktrans %}{% if g.is_finished %}{% trans " (Complete)" %}{% endif %}</dd>
+        {% empty %}
+          <dd>{% trans "No games" %}</dd>
         {% endfor %}
       </dl></li>
     {% endfor %}

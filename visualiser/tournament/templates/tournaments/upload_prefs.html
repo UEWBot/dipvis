@@ -8,8 +8,10 @@
 
 <form action="{% url 'upload_prefs' tournament.id %}" method="POST" enctype="multipart/form-data">
 {% csrf_token %}
+    <table>
     <tr><th><label for="csv_file">{% trans "File:" %}</label></th>
-    <td><input type="file" name="csv_file" id="csv_file" required="True" size="50"></td></tr>
+    <td><input type="file" name="csv_file" id="csv_file" required size="50"></td></tr>
+    </table>
     <div>
          <button class="btn btn-primary">{% trans "Upload" %}</button>
     </div>

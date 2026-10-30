@@ -22,7 +22,7 @@
   {% endif %}
   <li><a href="{% url 'tournament_game_results_refresh' tournament.id %}">{% trans "Game Summary" %}</a></li>
   {% for round in tournament.round_set.all %}
-    <li>{% trans "Round" %} {{ round.number }}</li>
+    <li>{% trans "Round" %} {{ round.number }}
       <p><a href="{% url 'board_call' tournament.id round.number %}">{% trans "Board Call" %}</a></p>
       <p><a href="{% url 'round_sc_graphs' tournament.id round.number %}">{% trans "Cycle through game SC graphs" %}</a></p>
       <ul>
