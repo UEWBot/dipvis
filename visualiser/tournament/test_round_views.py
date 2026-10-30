@@ -2833,51 +2833,6 @@ class RoundViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'rounds/create_games.html')
 
-    def test_create_games_invalid_pool(self):
-        r = self.t3.round_numbered(1)
-        Pool.objects.create(the_round=r,
-                            name='Fixed',
-                            board_count=1)
-        Pool.objects.create(the_round=r,
-                            name='Variable')
-        self.client.login(username=self.USERNAME1, password=self.PWORD1)
-        response = self.client.get(reverse('create_games_in_pool',
-                                           args=(self.t3.pk, 1, 'invalid-pool-slug')),
-                                   secure=True)
-        self.assertEqual(response.status_code, 404)
-        # Cleanup
-        r.pool_set.all().delete()
-
-    def test_create_games_in_pool(self):
-        r = self.t4.round_numbered(1)
-        pool1 = Pool.objects.create(the_round=r,
-                                    name='Fixed',
-                                    board_count=1)
-        pool2 = Pool.objects.create(the_round=r,
-                                    name='Variable')
-        self.assertEqual(r.game_set.count(), 2)
-        # Last game in pool2, rest in pool1
-        g1 = r.game_set.first()
-        g1.pool = pool2
-        g1.save()
-        g2 = r.game_set.last()
-        g2.pool = pool1
-        g2.save()
-        self.client.login(username=self.USERNAME1, password=self.PWORD1)
-        response = self.client.get(reverse('create_games_in_pool',
-                                           args=(self.t4.pk, 1, pool1.slug)),
-                                   secure=True)
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'rounds/create_games.html')
-        # g2 should be in the form, g1 should not
-        self.assertNotContains(response, g1.name)
-        self.assertContains(response, g2.name)
-        # Cleanup
-        for g in r.game_set.all():
-            g.pool = None
-            g.save()
-        r.pool_set.all().delete()
-
     def test_create_games_when_games_exist_powers_unassigned(self):
         r = self.t3.round_numbered(1)
         g = r.game_set.first()

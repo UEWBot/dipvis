@@ -46,7 +46,7 @@ from tournament.forms import (BaseGamePlayersFormset, BasePlayerRoundFormset,
                               GameScoreForm, GetSevenPlayersForm,
                               PlayerRoundForm, PoolForm, PowerAssignForm)
 from tournament.game_seeder import GameSeeder, SeedMethod
-from tournament.models import (Game, GamePlayer, Pool, PowerAssignMethods,
+from tournament.models import (Game, GamePlayer, PowerAssignMethods,
                                Round, RoundPlayer, Tournament, TournamentPlayer)
 from tournament.tournament_views import (get_modifiable_tournament_or_404,
                                          get_scores_visible_tournament_or_404,
@@ -68,14 +68,6 @@ def get_round_or_404(tournament, round_num):
     try:
         return tournament.round_numbered(round_num)
     except Round.DoesNotExist as e:
-        raise Http404 from e
-
-
-def get_pool_or_404(the_round, pool_slug):
-    """Return the specified Pool in the Round, or raise Http404"""
-    try:
-        return the_round.pool_set.get(slug=pool_slug)
-    except Pool.DoesNotExist as e:
         raise Http404 from e
 
 
@@ -810,24 +802,18 @@ def send_board_call(request, tournament_id, round_num):
 # TODO: Name is misleading - also used to modify existing game(s)
 @permission_required('tournament.add_game')
 @require_http_methods(['GET', 'HEAD', 'POST'])
-def create_games(request, tournament_id, round_num, game_name=None, pool_slug=''):
-    """Form to create games for a round or pool within a round, or to modify existing game(s)"""
-    # Options are Round or Pool or single Game, so optional params are mutually exclusive
-    assert (game_name is None) or (pool_slug == '')
+def create_games(request, tournament_id, round_num, game_name=None):
+    """Form to create games for a round, or to modify existing game(s)"""
     t = get_modifiable_tournament_or_404(tournament_id, request.user)
     r = get_round_or_404(t, round_num)
-    if pool_slug:
-        pool = get_pool_or_404(r, pool_slug)
-    else:
-        pool = None
     if game_name is not None:
         # Get a QuerySet containing the one game of interest
         games = r.game_set.filter(name=game_name)
         # Caller should ensure that the game name is valid
         assert games.exists()
     else:
-        # Do any games already exist for the round/pool ?
-        games = r.game_set.filter(pool=pool)
+        # Do any games already exist for the round?
+        games = r.game_set.filter(pool=None)
     data = []
     for g in games:
         current = {'game_id': g.id,
@@ -854,7 +840,7 @@ def create_games(request, tournament_id, round_num, game_name=None, pool_slug=''
                                          formset=BaseGamePlayersFormset)
     formset = GamePlayersFormset(request.POST or None,
                                  the_round=r,
-                                 pool=pool,
+                                 pool=None,
                                  initial=data)
     if formset.is_valid():
         non_player_fields = {'name', 'the_set', 'top_board', 'external_url', 'notes'}
@@ -882,7 +868,6 @@ def create_games(request, tournament_id, round_num, game_name=None, pool_slug=''
                     else:
                         g = Game(name=f.cleaned_data['name'],
                                  the_round=r,
-                                 pool=pool,
                                  the_set=f.cleaned_data['the_set'],
                                  is_top_board = f.cleaned_data['top_board'],
                                  external_url=f.cleaned_data['external_url'],

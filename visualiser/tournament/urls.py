@@ -70,8 +70,6 @@ round_patterns = [
     path('create_seeded_games/', round_views.create_seeded_games,
          name='create_seeded_games'),
     path('create_games/', round_views.create_games, name='create_games'),
-    path('create_games/<slug:pool_slug>/', round_views.create_games,
-         name='create_games_in_pool'),
     path('game_scores/', round_views.game_scores, name='game_scores'),
     path('games/', round_views.game_index, name='game_index'),
     path('board_call_csv/', round_views.board_call_csv, name='board_call_csv'),
