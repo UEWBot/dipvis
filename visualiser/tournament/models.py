@@ -38,6 +38,7 @@ from django.db.models.signals import post_delete
 from django.db.models.functions import Coalesce, Rank
 from django.dispatch import receiver
 from django.urls import reverse
+from django.utils import formats
 from django.utils import timezone as django_timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext as _, gettext_lazy
@@ -2761,13 +2762,13 @@ class Round(models.Model):
         results = []
         number = self.number()
         if (mask & MASK_ROUND_ENDPOINTS) != 0 and self.earliest_end_time:
-            results.append(_(u'Round %(round)d could end as early as %(time)s.')
+            results.append(_('Round %(round)d could end at %(time)s at the earliest.')
                            % {'round': number,
-                              'time': self.earliest_end_time.strftime("%H:%M")})
+                              'time': formats.time_format(django_timezone.localtime(self.earliest_end_time))})
         if (mask & MASK_ROUND_ENDPOINTS) != 0 and self.latest_end_time:
-            results.append(_(u'Round %(round)d could end as late as %(time)s.')
+            results.append(_('Round %(round)d could end at %(time)s at the latest.')
                            % {'round': number,
-                              'time': self.latest_end_time.strftime("%H:%M")})
+                              'time': formats.time_format(django_timezone.localtime(self.latest_end_time))})
         if (mask & MASK_ROUND_ENDPOINTS) != 0 and self.final_year:
             results.append(_(u'Round %(round)d will end after playing year %(year)d.')
                            % {'round': number,

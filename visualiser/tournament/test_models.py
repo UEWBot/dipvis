@@ -26,6 +26,7 @@ from django.db.models import Sum
 from django.db.utils import IntegrityError
 from django.forms import modelform_factory
 from django.test import TestCase, override_settings, tag
+from django.utils import translation
 
 from tournament import backstabbr, webdip
 from tournament.diplomacy import GameSet, GreatPower, SupplyCentre
@@ -54,7 +55,7 @@ from tournament.models import (NO_SCORING_SYSTEM_STR, R_SCORING_SYSTEMS,
                                validate_round_scoring_system,
                                validate_tournament_scoring_system,
                                validate_vote_count, game_image_location)
-from tournament.players import EventKinds, MASK_ALL_BG, MASK_SERIES_WINS, Player
+from tournament.players import EventKinds, MASK_ALL_BG, MASK_ROUND_ENDPOINTS, MASK_SERIES_WINS, Player
 
 HOURS_8 = dt.timedelta(hours=8)
 HOURS_9 = dt.timedelta(hours=9)
@@ -7434,6 +7435,22 @@ class RoundTests(TestCase):
         r = t.round_set.all()[1]
         # TODO Validate results
         bg = r.background()
+
+    @override_settings(TIME_ZONE='UTC')
+    def test_round_background_end_times_localised(self):
+        """End times use the active language's time format"""
+        r = self.r32
+        self.assertEqual(r.earliest_end_time.hour, 16)
+        self.assertEqual(r.latest_end_time.hour, 17)
+        mask = MASK_ROUND_ENDPOINTS
+        with translation.override('en'):
+            bg = r.background(mask=mask)
+            self.assertIn('Round 2 could end at 4 p.m. at the earliest.', bg)
+            self.assertIn('Round 2 could end at 5 p.m. at the latest.', bg)
+        with translation.override('fr'):
+            bg = ' '.join(r.background(mask=mask))
+            self.assertIn('16:00', bg)
+            self.assertIn('17:00', bg)
 
     def test_round_background_mask(self):
         t = Tournament.objects.get(name='t3')
