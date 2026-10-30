@@ -813,7 +813,7 @@ def create_games(request, tournament_id, round_num, game_name=None):
         assert games.exists()
     else:
         # Do any games already exist for the round?
-        games = r.game_set.filter(pool=None)
+        games = r.game_set.all()
     data = []
     for g in games:
         current = {'game_id': g.id,
