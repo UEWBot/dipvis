@@ -35,6 +35,47 @@ jobs:
           --exclude-tag=wdr \
           --exclude-tag=wdd
 
+  translations:
+    name: Translations (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: French
+            locale: fr
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+    - name: Install Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y gettext
+        python -m pip install --upgrade pip
+        python -m pip install -r requirements.txt
+    - name: Check translation file is up to date
+      run: |
+        cd visualiser
+        python ./manage.py makemessages -l ${{ matrix.locale }} --no-obsolete --add-location=file
+        # git diff ignores untracked files, which is what a new language's uncommitted .po would be
+        if ! git diff --exit-code -I 'POT-Creation-Date' locale/${{ matrix.locale }} \
+           || [ -n "$(git ls-files --others --exclude-standard locale/${{ matrix.locale }})" ]; then
+          echo "::error::Translatable strings have changed. Run 'manage.py makemessages -l ${{ matrix.locale }} --no-obsolete --add-location=file' and commit the result."
+          exit 1
+        fi
+    - name: Check translations compile
+      run: |
+        cd visualiser
+        python ./manage.py compilemessages -l ${{ matrix.locale }}
+    - name: Translation statistics
+      run: |
+        cd visualiser
+        msgfmt --statistics -o /dev/null locale/${{ matrix.locale }}/LC_MESSAGES/django.po
+
   parser-sites-ci-py312:
     runs-on: ubuntu-latest
 
