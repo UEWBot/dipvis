@@ -358,30 +358,30 @@ class TournamentViewTests(TestCase):
                                    secure=True)
         self.assertTemplateUsed(response, 'tournaments/index.html')
         # Check that we get the right tournaments listed
-        self.assertContains(response, 't1')  # Published
-        self.assertNotContains(response, 't2')  # Unpublished
-        self.assertNotContains(response, 't3')  # Unpublished
-        self.assertContains(response, 't4')  # Published
+        self.assertContains(response, 't1 ')  # Published
+        self.assertNotContains(response, 't2 ')  # Unpublished
+        self.assertNotContains(response, 't3 ')  # Unpublished
+        self.assertContains(response, 't4 ')  # Published
 
     def test_index_superuser(self):
         self.client.login(username=self.USERNAME2, password=self.PWORD2)
         response = self.client.get(reverse('index'),
                                    secure=True)
         # Check that we get the right tournaments listed
-        self.assertContains(response, 't1')  # Published
-        self.assertContains(response, 't2')  # Unpublished
-        self.assertContains(response, 't3')  # Unpublished
-        self.assertContains(response, 't4')  # Published
+        self.assertContains(response, 't1 ')  # Published
+        self.assertContains(response, 't2 ')  # Unpublished
+        self.assertContains(response, 't3 ')  # Unpublished
+        self.assertContains(response, 't4 ')  # Published
 
     def test_index_manager(self):
         self.client.login(username=self.USERNAME3, password=self.PWORD3)
         response = self.client.get(reverse('index'),
                                    secure=True)
         # Check that we get the right tournaments listed
-        self.assertContains(response, 't1')  # Published
-        self.assertContains(response, 't2')  # Unpublished, manager
-        self.assertNotContains(response, 't3')  # Unpublished
-        self.assertContains(response, 't4')  # Published
+        self.assertContains(response, 't1 ')  # Published
+        self.assertContains(response, 't2 ')  # Unpublished, manager
+        self.assertNotContains(response, 't3 ')  # Unpublished
+        self.assertContains(response, 't4 ')  # Published
 
     def test_index_in_progress_tournament_shows_current_round_link(self):
         # Mark a published, unfinished tournament as in progress by adding roll-call data.
