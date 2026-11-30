@@ -20,9 +20,13 @@ jobs:
             tag: backstabbr
           - site: World Diplomacy Reference
             tag: wdr
+        exclude:
+          # WDD is down, maybe permanently
           - site: World Diplomacy Database
             tag: wdd
-          # TODO: Add webdip once webdip can be accessed from github
+          # webdip can't be accessed from github
+          - site: webDiplomacy
+            tag: webdip
 
     steps:
       - uses: actions/checkout@v6
