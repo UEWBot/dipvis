@@ -15,6 +15,7 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import requests
+from unittest import skip
 from unittest.mock import Mock, patch
 
 from django_countries.fields import Country
@@ -35,10 +36,12 @@ class WDDTests(TestCase):
     fixtures = ['game_sets.json']
 
     # validate_wdd_circuit_id()
+    @skip("WDD is down")
     @tag('wdd')
     def test_validate_wdd_circuit_id_cascadia(self):
         self.assertIsNone(validate_wdd_circuit_id(38))
 
+    @skip("WDD is down")
     @tag('wdd')
     def test_validate_wdd_circuit_id_0(self):
         # 0 is known to be unused
@@ -73,10 +76,12 @@ class WDDTests(TestCase):
                    return_value=Mock(status_code=200)):
             self.assertIsNone(validate_wdd_player_id(1))
 
+    @skip("WDD is down")
     @tag('wdd')
     def test_validate_wdd_player_id_me(self):
         self.assertIsNone(validate_wdd_player_id(4173))
 
+    @skip("WDD is down")
     @tag('wdd')
     def test_validate_wdd_player_id_1(self):
         # 1 is known to be unused
@@ -85,10 +90,12 @@ class WDDTests(TestCase):
         self.assertRaises(ValidationError, validate_wdd_player_id, 1)
 
     # validate_wdd_tournament_id()
+    @skip("WDD is down")
     @tag('wdd')
     def test_validate_wdd_tournament_id_cascadia(self):
         self.assertIsNone(validate_wdd_tournament_id(1545))
 
+    @skip("WDD is down")
     @tag('wdd')
     def test_validate_wdd_tournament_id_0(self):
         # 0 is known to be unused
