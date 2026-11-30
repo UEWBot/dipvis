@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 11:42-0700\n"
+"POT-Creation-Date: 2026-11-29 22:22-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,644 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#, fuzzy, python-format
+#| msgid "%(tournament)s round %(round)d"
+msgid "DipTV - %(tournament)s Round %(round)s Roll Call "
+msgstr "%(tournament)s ronde %(round)d"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: htmlcov/z_0eb8d19c48092350_roll_call_html.html
+#: htmlcov/z_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/create_games.html
+#: tournament/templates/rounds/game_score.html
+#: tournament/templates/rounds/get_seven.html
+#: tournament/templates/rounds/index.html
+#: tournament/templates/rounds/populate_pools.html
+#: tournament/templates/rounds/roll_call.html
+#: tournament/templates/rounds/scores.html
+#: tournament/templates/rounds/seeded_games.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/game_links.html
+#: tournament/templates/tournaments/game_results.html
+#: tournament/templates/tournaments/scores.html
+#, python-format
+msgid "Round %(round)s"
+msgstr "Ronde %(round)s"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: tournament/templates/rounds/detail.html
+#: tournament/templates/rounds/roll_call.html
+msgid "Roll Call"
+msgstr "Recensement des joueurs"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#, python-format
+msgid "&lt;b>Warning!&lt;/b> %(warning)s"
+msgstr ""
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: tournament/templates/rounds/roll_call.html
+msgid "Players checked in"
+msgstr "Joueurs enregistrés"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: tournament/templates/rounds/roll_call.html
+#: tournament/templates/tournament_players/index_form.html
+msgid ""
+"If a player doesn't appear in the dropdown, you'll first have to add them to "
+"the database, which you can do from"
+msgstr ""
+"Si le joueur n'apparait pas dans le menu déroulant, il faut d'abord "
+"l'ajouterdans la base, ce que vous pouvez faire"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/create_games.html
+#: tournament/templates/rounds/roll_call.html
+#: tournament/templates/rounds/seeded_games.html
+#: tournament/templates/tournament_players/index_form.html
+msgid "this page"
+msgstr "cette page"
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: tournament/templates/rounds/roll_call.html
+#, fuzzy
+#| msgid " players present."
+msgid "Mark all players as present"
+msgstr " joueurs présents."
+
+#: htmlcov/d_0eb8d19c48092350_roll_call_html.html
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: htmlcov/d_811f88baed09b9ef_self_check_in_control_html.html
+#: htmlcov/d_86c3f905a60ba71b_sc_counts_form_html.html
+#: tournament/templates/backstabbr/enter_url.html
+#: tournament/templates/formset_table.html
+#: tournament/templates/formset_table_row_labels.html
+#: tournament/templates/games/add_image.html
+#: tournament/templates/games/sc_counts_form.html
+#: tournament/templates/games/vote.html
+#: tournament/templates/players/detail.html
+#: tournament/templates/rounds/populate_pools.html
+#: tournament/templates/rounds/roll_call.html
+#: tournament/templates/rounds/seeded_games.html
+#: tournament/templates/tournament_players/detail.html
+#: tournament/templates/tournaments/awards_form.html
+#: tournament/templates/tournaments/player_entry.html
+#: tournament/templates/tournaments/seeder_bias.html
+#: tournament/templates/tournaments/self_check_in_control.html
+msgid "Submit"
+msgstr "Soumettre"
+
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#, fuzzy, python-format
+#| msgid "%(tournament)s round %(round)d"
+msgid "DipTV - %(tournament)s Round %(round)s Games "
+msgstr "%(tournament)s ronde %(round)d"
+
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/create_games.html
+#: tournament/templates/rounds/game_score.html
+msgid "Games"
+msgstr "Parties"
+
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/create_games.html
+#: tournament/templates/rounds/seeded_games.html
+#, fuzzy
+#| msgid "Game names must be unique within the tournament"
+msgid ""
+"Game Names cannot contain spaces and must be unique within the tournament."
+msgstr "Le nom des parties doit être unique pour un tournoi donné"
+
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/create_games.html
+#: tournament/templates/rounds/seeded_games.html
+msgid ""
+"Game Set should be chosen to ensure the great power colours are as expected. "
+"If the set being used does not appear in the drop-down, you can add it "
+"(provided you have a picture of the initial position) at"
+msgstr ""
+
+#: htmlcov/d_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/seeded_games.html
+msgid "* = Sandboxer"
+msgstr ""
+
+#: htmlcov/d_5bb72a877ac28210_base_site_html.html
+#: visualiser/templates/admin/base_site.html
+msgid "Diplomacy Tournament Visualiser admin"
+msgstr "Administrateur du Visualiseur de Tournoi de Diplomatie"
+
+#: htmlcov/d_5bb72a877ac28210_base_site_html.html
+#: visualiser/templates/admin/base_site.html
+msgid "Diplomacy Tournament administration"
+msgstr "Administration d'un tournoi de Diplomatie"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: htmlcov/z_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+#, python-format
+msgid "Models in the %(name)s application"
+msgstr "Modèles dans l'pplication %(name)s"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: htmlcov/z_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+#, python-format
+msgid "%(name)s"
+msgstr "%(name)s"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+msgid "Add"
+msgstr "Ajouter"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html tournament/templates/base.html
+#: visualiser/templates/admin/index.html
+msgid "Change"
+msgstr "Changer"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+msgid "You don't have permission to edit anything."
+msgstr "Vous n'avez pas la permission d'éditer."
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+msgid "Recent Actions"
+msgstr "Actions récentes"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+msgid "My Actions"
+msgstr "Mes actions"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+msgid "None available"
+msgstr "Non disponible"
+
+#: htmlcov/d_5bb72a877ac28210_index_html.html
+#: visualiser/templates/admin/index.html
+msgid "Unknown content"
+msgstr "Contenu inconnu"
+
+#: htmlcov/d_811f88baed09b9ef_player_conf_html.html
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/enter_prefs.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "DipTV"
+msgstr "DipTV"
+
+#: htmlcov/d_811f88baed09b9ef_player_conf_html.html
+#, fuzzy
+#| msgid "Player Data Entry"
+msgid "Player Data Entry Confirmation"
+msgstr "Saisie des Données des Joueurs "
+
+#: htmlcov/d_811f88baed09b9ef_player_conf_html.html
+#, fuzzy, python-format
+#| msgid " %(tournament)s Player Data Entry "
+msgid " %(tournament)s Player Data Entry Confirmation "
+msgstr "%(tournament)s Saisie des Données des Joueurs "
+
+#: htmlcov/d_811f88baed09b9ef_player_conf_html.html
+#, fuzzy
+#| msgid "Self-Check-In Control"
+msgid "Self-Check-In Done."
+msgstr "Contrôle d'enregistrement automatique"
+
+#: htmlcov/d_811f88baed09b9ef_player_conf_html.html
+#, python-format
+msgid ""
+" If something comes up, you can go back to &lt;a href=\"%(url)s\">that same "
+"page&lt;/a> to change whether you are playing or not. "
+msgstr ""
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "Player Data Entry"
+msgstr "Saisie des Données des Joueurs "
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: htmlcov/z_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+#, python-format
+msgid " %(tournament)s Player Data Entry "
+msgstr "%(tournament)s Saisie des Données des Joueurs "
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "Current Preferences"
+msgstr "Préférences actuelles"
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "(Highest priority)"
+msgstr "(Priorité la plus haute)"
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "Remaining power(s) (if any) equal lowest priority."
+msgstr "Pays restants (s'il y en a) avec priorité la plus basse."
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "No power preference."
+msgstr "Pas de préférence pour les pays."
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "Change Preferences"
+msgstr "Changement de Préférences"
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/enter_prefs.html
+#: tournament/templates/tournaments/player_entry.html
+msgid ""
+"Enter the initial of each power, in order, from highest to lowest preference."
+msgstr ""
+"Entrez l'initiale de chaque pays dans l'ordre de vos préférences (de la plus "
+"haute à la plus basse)."
+
+#: htmlcov/d_811f88baed09b9ef_player_entry_html.html
+#: tournament/templates/tournaments/enter_prefs.html
+#: tournament/templates/tournaments/player_entry.html
+msgid "Missing powers will be ranked equal last."
+msgstr "Les pays manquants seront classés derniers."
+
+#: htmlcov/d_811f88baed09b9ef_self_check_in_control_html.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s Self-Check-In Control"
+msgid "DipTV - %(tournament)s Self-Check-In Control"
+msgstr "DipTV - %(tournament)s Contrôle d'enregsitrement automatique"
+
+#: htmlcov/d_811f88baed09b9ef_self_check_in_control_html.html
+#: tournament/templates/tournaments/self_check_in_control.html
+msgid "Self-Check-In Control"
+msgstr "Contrôle d'enregistrement automatique"
+
+#: htmlcov/d_811f88baed09b9ef_self_check_in_control_html.html
+#: tournament/templates/tournaments/self_check_in_control.html
+msgid "Enable self-check-in"
+msgstr "Autoriser l'enregistrement automatique"
+
+#: htmlcov/d_811f88baed09b9ef_self_check_in_control_html.html
+#: tournament/templates/tournaments/self_check_in_control.html
+msgid ""
+"To allow players to check themselves in for a round, check the box for the "
+"round below. This will send all registered players an email with the URL of "
+"a page where they can check themselves in for the round."
+msgstr ""
+"Pour autoriser les joueurs à s'enregistrer pour une ronde, cocher la case ci-"
+"dessous. Cela enverra à tous les joueurs enregistrés un courriel avec l'URL "
+"de la page sur laquelle ils peuvent s'enregistrer pour la ronde."
+
+#: htmlcov/d_811f88baed09b9ef_self_check_in_control_html.html
+#: tournament/templates/tournaments/self_check_in_control.html
+msgid ""
+"You should only enable self-check-ins for a round shortly before the round "
+"is due to start, to avoid players checking themselves in but then not "
+"actually playing."
+msgstr ""
+"Vous ne devez autorisez l'enregistrement automatique juste avant le début de "
+"la ronde, pour éviter que les joueurs s'enregistrent mais ne jouent pas."
+
+#: htmlcov/d_811f88baed09b9ef_upload_prefs_html.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s Upload Preferences CSV"
+msgid "DipTV - %(tournament)s Upload Preferences CSV"
+msgstr "DipTV - %(tournament)s Chargement des Préférences CSV"
+
+#: htmlcov/d_811f88baed09b9ef_upload_prefs_html.html
+#: tournament/templates/tournaments/upload_prefs.html
+msgid "Upload Preferences CSV"
+msgstr "Chargement des Préférences CSV"
+
+#: htmlcov/d_811f88baed09b9ef_upload_prefs_html.html
+#: tournament/templates/players/upload_players.html
+#: tournament/templates/tournaments/upload_prefs.html
+msgid "File:"
+msgstr "Fichier."
+
+#: htmlcov/d_811f88baed09b9ef_upload_prefs_html.html
+#: tournament/templates/players/upload_players.html
+#: tournament/templates/tournaments/upload_prefs.html
+msgid "Upload"
+msgstr "Charger"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s"
+msgid "DipTV - %(tournament)s"
+msgstr "DipTV - %(tournament)s"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/games/view.html
+#: tournament/templates/tournaments/view.html
+msgid "Overview"
+msgstr "Vue générale"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, fuzzy
+#| msgid ""
+#| " (cycles between standings, game summary, and best country standings)"
+msgid ""
+" (cycles between standings, game summary, best country standings, and team "
+"scores)"
+msgstr ""
+" (cylces entre le classement, le résumé des ârties et le classmeent des "
+"meilleurs pays"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+msgid " (cycles between standings, game summary, and best country standings)"
+msgstr ""
+" (cylces entre le classement, le résumé des ârties et le classmeent des "
+"meilleurs pays"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+msgid "Final Standings"
+msgstr "Classement Final"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+msgid "Current Standings"
+msgstr "Classement Actuel"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+#, fuzzy
+#| msgid "Scores"
+msgid "Team Scores"
+msgstr "Scores"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/best_countries.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+msgid "Best Countries"
+msgstr "Meilleurs pays"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+msgid "Game Summary"
+msgstr "Résumé de la partie"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+#, fuzzy
+#| msgid "Score Games"
+msgid "Score Graph"
+msgstr "Score des Parties"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html tournament/round_views.py
+#: tournament/templates/tournaments/view.html tournament/tournament_views.py
+msgid "Round"
+msgstr "Ronde"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/rounds/detail.html
+#: tournament/templates/tournaments/view.html
+msgid "Board Call"
+msgstr "Appel des tables"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+msgid "Cycle through game SC graphs"
+msgstr ""
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, python-format
+msgid "Game %(game)s Overview"
+msgstr "Aperçu de la Partie %(game)s"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, fuzzy
+#| msgid " (cycles between SC chart, SC ownership, and latest position)"
+msgid " (cycles between SC chart, SC ownership, SC graph, and latest position)"
+msgstr ""
+" (cycles entre le tableau de décompte des centres, la possession des centres "
+"et la dernière position)"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, python-format
+msgid "Game %(game)s Supply Centre Chart"
+msgstr "Partie %(game)s Tableau de décompte des centres"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, python-format
+msgid "Game %(game)s Supply Centre Ownership"
+msgstr "Partie %(game)s Possesion des Centres"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+msgid " (Not all tournaments record this info)"
+msgstr " (Tous les tournois n'ont pas cette information)"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s Supply Centres"
+msgid "Game %(game)s Supply Centre Graph"
+msgstr "Partie %(game)s Centres"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, python-format
+msgid "Game %(game)s Current Position"
+msgstr "Position Actuelle de la Partie %(game)s"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+#, python-format
+msgid "No games in round %(n)s."
+msgstr "Pas de parties à la ronde %(n)s"
+
+#: htmlcov/d_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/view.html
+msgid "No rounds in tournament."
+msgstr "Pas de ronde dans le tournoi."
+
+#: htmlcov/d_86c3f905a60ba71b_sc_counts_form_html.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s Supply Centres"
+msgid "DipTV - Game %(game)s Supply Centres"
+msgstr "Partie %(game)s Centres"
+
+#: htmlcov/d_86c3f905a60ba71b_sc_counts_form_html.html
+#: htmlcov/z_86c3f905a60ba71b_sc_counts_form_html.html
+#: tournament/templates/games/sc_counts_form.html
+#, python-format
+msgid "Game %(game)s Supply Centres"
+msgstr "Partie %(game)s Centres"
+
+#: htmlcov/d_86c3f905a60ba71b_sc_owners_html.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s</a> SC Ownership"
+msgid "DipTV - Game %(game)s SC Ownership"
+msgstr "Game %(game)s</a> Possesion des centres"
+
+#: htmlcov/d_86c3f905a60ba71b_sc_owners_html.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s</a> SC Ownership"
+msgid "Game %(game)s&lt;/a> SC Ownership"
+msgstr "Game %(game)s</a> Possesion des centres"
+
+#: htmlcov/d_86c3f905a60ba71b_sc_owners_html.html
+#: tournament/templates/games/sc_count.html
+#: tournament/templates/games/sc_graph.html
+#: tournament/templates/games/sc_owners.html
+msgid "Game ongoing"
+msgstr "Partie en cours"
+
+#: htmlcov/d_a28c07d2a2973906_wpe_html.html
+#, python-format
+msgid "DipTV - %(player)s WPE7"
+msgstr ""
+
+#: htmlcov/d_a28c07d2a2973906_wpe_html.html
+#: tournament/templates/players/wpe.html
+#, fuzzy
+#| msgid "Start time:"
+msgid "Start date:"
+msgstr "Heure de début"
+
+#: htmlcov/d_a28c07d2a2973906_wpe_html.html
+#: tournament/templates/players/versus.html
+#: tournament/templates/players/wpe.html
+msgid "Date"
+msgstr ""
+
+#: htmlcov/d_a28c07d2a2973906_wpe_html.html tournament/players/event_kinds.py
+#: tournament/templates/players/versus.html
+#: tournament/templates/players/wpe.html
+#: tournament/templates/rounds/scores.html
+#: tournament/templates/rounds/scores_no_round_scores.html
+#: tournament/templates/tournaments/scores.html
+#: tournament/templates/tournaments/scores_no_round_scores.html
+msgid "Tournament"
+msgstr "Tournoi"
+
+#: htmlcov/d_a28c07d2a2973906_wpe_html.html
+#: tournament/templates/players/wpe.html
+#, fuzzy
+#| msgid "Score"
+msgid "WPE Score"
+msgstr "Score"
+
+#: htmlcov/d_cebb4fc660284051_base_html.html
+#: tournament/templates/tournaments/index.html
+msgid "DipTV - Diplomacy Tournament Visualiser"
+msgstr "DipTV - Visualisation de Torunoi de Diplomatie"
+
+#: htmlcov/d_cebb4fc660284051_base_html.html tournament/templates/base.html
+msgid "login"
+msgstr "se connecter"
+
+#: htmlcov/d_cebb4fc660284051_base_html.html tournament/templates/base.html
+msgid " Retrieved at "
+msgstr "Récupéré à"
+
+#: htmlcov/d_cebb4fc660284051_base_html.html tournament/templates/base.html
+#, python-format
+msgid "Retrieved by %(user)s at "
+msgstr "Récupéré par %(user)s à"
+
+#: htmlcov/z_0eb8d19c48092350_roll_call_html.html
+#: tournament/templates/rounds/roll_call.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s Roll Call"
+msgid "Round %(round)s of %(tournament)s Roll Call - DipTV"
+msgstr "DipTV - %(tournament)s Recensement des joueurs"
+
+#: htmlcov/z_0eb8d19c48092350_roll_call_html.html
+#, python-format
+msgid "&lt;b&gt;Warning!&lt;/b&gt; %(warning)s"
+msgstr ""
+
+#: htmlcov/z_0eb8d19c48092350_seeded_games_html.html
+#: tournament/templates/rounds/seeded_games.html
+#, fuzzy, python-format
+#| msgid "Round %(round)s Views"
+msgid "Assign Powers for Round %(round)s of %(tournament)s - DipTV"
+msgstr "Vue d'ensemble de la Ronde %(round)s"
+
+#: htmlcov/z_0eb8d19c48092350_seeded_games_html.html
+#, python-format
+msgid ""
+"To enter them later, use the &quot;Assign Powers&quot; link on the &lt;a "
+"href=&quot;%(url)s&quot;&gt;round page&lt;/a&gt;."
+msgstr ""
+
+#: htmlcov/z_811f88baed09b9ef_team_scores_html.html
+#: tournament/templates/tournaments/team_scores.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s Scores"
+msgid "%(tournament)s Team Scores - DipTV"
+msgstr "DipTV - %(tournament)s Scores"
+
+#: htmlcov/z_811f88baed09b9ef_upload_prefs_html.html
+#: tournament/templates/tournaments/upload_prefs.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s Upload Preferences CSV"
+msgid "%(tournament)s Upload Preferences CSV - DipTV"
+msgstr "DipTV - %(tournament)s Chargement des Préférences CSV"
+
+#: htmlcov/z_811f88baed09b9ef_view_html.html
+#: tournament/templates/tournaments/detail.html
+#: tournament/templates/tournaments/view.html
+#, fuzzy, python-format
+#| msgid "DipTV - %(tournament)s"
+msgid "%(tournament)s - DipTV"
+msgstr "DipTV - %(tournament)s"
+
+#: htmlcov/z_86c3f905a60ba71b_sc_counts_form_html.html
+#: tournament/templates/games/sc_counts_form.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s Supply Centres"
+msgid "Game %(game)s Supply Centres - DipTV"
+msgstr "Partie %(game)s Centres"
+
+#: htmlcov/z_86c3f905a60ba71b_sc_owners_html.html
+#: tournament/templates/games/sc_owners.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s</a> SC Ownership"
+msgid "Game %(game)s SC Ownership - DipTV"
+msgstr "Game %(game)s</a> Possesion des centres"
+
+#: htmlcov/z_86c3f905a60ba71b_sc_owners_html.html
+#, fuzzy, python-format
+#| msgid "Game %(game)s</a> SC Ownership"
+msgid "Game %(game)s&lt;/a&gt; SC Ownership"
+msgstr "Game %(game)s</a> Possesion des centres"
+
+#: htmlcov/z_a28c07d2a2973906_wpe_html.html
+#: tournament/templates/players/wpe.html
+#, python-format
+msgid "%(player)s WPE7 - DipTV"
+msgstr ""
 
 #: map_translations.py
 msgid "Austria-Hungary"
@@ -3155,15 +3793,6 @@ msgstr[1] "Vote de concession envers %(powers)s a échoué%(game)s%(count)s."
 msgid "%(power)s was eliminated in %(year)d%(game)s."
 msgstr "%(player)s (%(power)s) a été éliminé en %(year)d%(game)s."
 
-#: tournament/players/event_kinds.py tournament/templates/players/versus.html
-#: tournament/templates/players/wpe.html
-#: tournament/templates/rounds/scores.html
-#: tournament/templates/rounds/scores_no_round_scores.html
-#: tournament/templates/tournaments/scores.html
-#: tournament/templates/tournaments/scores_no_round_scores.html
-msgid "Tournament"
-msgstr "Tournoi"
-
 #: tournament/players/event_kinds.py
 msgid "League"
 msgstr ""
@@ -3757,11 +4386,6 @@ msgstr "Id de joueur sur WDD"
 msgid "WDD players"
 msgstr "Id de joueur sur WDD"
 
-#: tournament/round_views.py tournament/templates/tournaments/view.html
-#: tournament/tournament_views.py
-msgid "Round"
-msgstr "Ronde"
-
 #: tournament/round_views.py
 msgid "Board"
 msgstr "Tables"
@@ -3837,24 +4461,6 @@ msgstr ""
 msgid "Enter Backstabbr URL"
 msgstr "Nom d'utilisateur Backstabbr"
 
-#: tournament/templates/backstabbr/enter_url.html
-#: tournament/templates/formset_table.html
-#: tournament/templates/formset_table_row_labels.html
-#: tournament/templates/games/add_image.html
-#: tournament/templates/games/sc_counts_form.html
-#: tournament/templates/games/vote.html
-#: tournament/templates/players/detail.html
-#: tournament/templates/rounds/populate_pools.html
-#: tournament/templates/rounds/roll_call.html
-#: tournament/templates/rounds/seeded_games.html
-#: tournament/templates/tournament_players/detail.html
-#: tournament/templates/tournaments/awards_form.html
-#: tournament/templates/tournaments/player_entry.html
-#: tournament/templates/tournaments/seeder_bias.html
-#: tournament/templates/tournaments/self_check_in_control.html
-msgid "Submit"
-msgstr "Soumettre"
-
 #: tournament/templates/backstabbr/sc_graph.html
 #, python-format
 msgid "Backstabbr %(game_type)s SC Graph - DipTV"
@@ -3881,25 +4487,8 @@ msgid "Diplomacy Tournament Visualiser - DipTV"
 msgstr "Administrateur du Visualiseur de Tournoi de Diplomatie"
 
 #: tournament/templates/base.html
-msgid "login"
-msgstr "se connecter"
-
-#: tournament/templates/base.html
-msgid " Retrieved at "
-msgstr "Récupéré à"
-
-#: tournament/templates/base.html
-#, python-format
-msgid "Retrieved by %(user)s at "
-msgstr "Récupéré par %(user)s à"
-
-#: tournament/templates/base.html
 msgid "Language"
 msgstr ""
-
-#: tournament/templates/base.html visualiser/templates/admin/index.html
-msgid "Change"
-msgstr "Changer"
 
 #: tournament/templates/circuits/detail.html
 #: tournament/templates/tournaments/detail.html
@@ -4349,25 +4938,8 @@ msgid "Game %(game)s</a> SC Chart"
 msgstr "Partie %(game)s</a> Décompte des centres"
 
 #: tournament/templates/games/sc_count.html
-#: tournament/templates/games/sc_graph.html
-#: tournament/templates/games/sc_owners.html
-msgid "Game ongoing"
-msgstr "Partie en cours"
-
-#: tournament/templates/games/sc_count.html
 msgid "Neutrals"
 msgstr "Neutres"
-
-#: tournament/templates/games/sc_counts_form.html
-#, fuzzy, python-format
-#| msgid "Game %(game)s Supply Centres"
-msgid "Game %(game)s Supply Centres - DipTV"
-msgstr "Partie %(game)s Centres"
-
-#: tournament/templates/games/sc_counts_form.html
-#, python-format
-msgid "Game %(game)s Supply Centres"
-msgstr "Partie %(game)s Centres"
 
 #: tournament/templates/games/sc_graph.html
 #, fuzzy, python-format
@@ -4380,12 +4952,6 @@ msgstr "Game %(game)s</a> Possesion des centres"
 #| msgid "Game %(game)s</a> SC Chart"
 msgid "Game %(game)s</a> SC Graph"
 msgstr "Partie %(game)s</a> Décompte des centres"
-
-#: tournament/templates/games/sc_owners.html
-#, fuzzy, python-format
-#| msgid "Game %(game)s</a> SC Ownership"
-msgid "Game %(game)s SC Ownership - DipTV"
-msgstr "Game %(game)s</a> Possesion des centres"
 
 #: tournament/templates/games/sc_owners.html
 #, python-format
@@ -4441,11 +5007,6 @@ msgstr "Décompte des centres importé pour %(year)s:"
 #| msgid "Imported centre counts for %(year)s:"
 msgid "Imported supply centre ownerships for %(year)s:"
 msgstr "Décompte des centres importé pour %(year)s:"
-
-#: tournament/templates/games/view.html
-#: tournament/templates/tournaments/view.html
-msgid "Overview"
-msgstr "Vue générale"
 
 #: tournament/templates/games/view.html
 #, fuzzy
@@ -4605,16 +5166,6 @@ msgstr "Colonnes obligatoires"
 msgid "Optional columns:"
 msgstr "Colonnes optionnelles"
 
-#: tournament/templates/players/upload_players.html
-#: tournament/templates/tournaments/upload_prefs.html
-msgid "File:"
-msgstr "Fichier."
-
-#: tournament/templates/players/upload_players.html
-#: tournament/templates/tournaments/upload_prefs.html
-msgid "Upload"
-msgstr "Charger"
-
 #: tournament/templates/players/versus.html
 #, fuzzy, python-format
 #| msgid "%(player)s ranks %(power)s at %(rank)d"
@@ -4628,11 +5179,6 @@ msgid "%(player1)s versus %(player2)s"
 msgstr "%(player)s (%(power)s)"
 
 #: tournament/templates/players/versus.html
-#: tournament/templates/players/wpe.html
-msgid "Date"
-msgstr ""
-
-#: tournament/templates/players/versus.html
 #, fuzzy
 #| msgid "Final Scores"
 msgid "Final SCs"
@@ -4641,23 +5187,6 @@ msgstr "Scores finaux"
 #: tournament/templates/players/versus.html
 msgid "No records of any games with both these players"
 msgstr ""
-
-#: tournament/templates/players/wpe.html
-#, python-format
-msgid "%(player)s WPE7 - DipTV"
-msgstr ""
-
-#: tournament/templates/players/wpe.html
-#, fuzzy
-#| msgid "Start time:"
-msgid "Start date:"
-msgstr "Heure de début"
-
-#: tournament/templates/players/wpe.html
-#, fuzzy
-#| msgid "Score"
-msgid "WPE Score"
-msgstr "Score"
 
 #: tournament/templates/rounds/board_call.html
 #, fuzzy, python-format
@@ -4713,50 +5242,6 @@ msgstr "%(power)s dans %(game)s"
 #, python-format
 msgid "Round %(round)s of %(tournament)s Games - DipTV"
 msgstr ""
-
-#: tournament/templates/rounds/create_games.html
-#: tournament/templates/rounds/game_score.html
-#: tournament/templates/rounds/get_seven.html
-#: tournament/templates/rounds/index.html
-#: tournament/templates/rounds/populate_pools.html
-#: tournament/templates/rounds/roll_call.html
-#: tournament/templates/rounds/scores.html
-#: tournament/templates/rounds/seeded_games.html
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/game_links.html
-#: tournament/templates/tournaments/game_results.html
-#: tournament/templates/tournaments/scores.html
-#, python-format
-msgid "Round %(round)s"
-msgstr "Ronde %(round)s"
-
-#: tournament/templates/rounds/create_games.html
-#: tournament/templates/rounds/game_score.html
-msgid "Games"
-msgstr "Parties"
-
-#: tournament/templates/rounds/create_games.html
-#: tournament/templates/rounds/seeded_games.html
-#, fuzzy
-#| msgid "Game names must be unique within the tournament"
-msgid ""
-"Game Names cannot contain spaces and must be unique within the tournament."
-msgstr "Le nom des parties doit être unique pour un tournoi donné"
-
-#: tournament/templates/rounds/create_games.html
-#: tournament/templates/rounds/seeded_games.html
-msgid ""
-"Game Set should be chosen to ensure the great power colours are as expected. "
-"If the set being used does not appear in the drop-down, you can add it "
-"(provided you have a picture of the initial position) at"
-msgstr ""
-
-#: tournament/templates/rounds/create_games.html
-#: tournament/templates/rounds/roll_call.html
-#: tournament/templates/rounds/seeded_games.html
-#: tournament/templates/tournament_players/index_form.html
-msgid "this page"
-msgstr "cette page"
 
 #: tournament/templates/rounds/create_games.html
 #, python-format
@@ -4855,11 +5340,6 @@ msgid "No games"
 msgstr "Pas de partie"
 
 #: tournament/templates/rounds/detail.html
-#: tournament/templates/tournaments/view.html
-msgid "Board Call"
-msgstr "Appel des tables"
-
-#: tournament/templates/rounds/detail.html
 #, fuzzy
 #| msgid "Board Call"
 msgid "Board Call by Player"
@@ -4894,11 +5374,6 @@ msgid "Use this to enter player country preferences using a form."
 msgstr ""
 "Utilisez ceci pour entrer les préférences des joueurs pour les pays en "
 "utilisant un formulaire"
-
-#: tournament/templates/rounds/detail.html
-#: tournament/templates/rounds/roll_call.html
-msgid "Roll Call"
-msgstr "Recensement des joueurs"
 
 #: tournament/templates/rounds/detail.html
 msgid ""
@@ -5076,34 +5551,9 @@ msgid "Select the players for the %(pool_name)s pool"
 msgstr ""
 
 #: tournament/templates/rounds/roll_call.html
-#, fuzzy, python-format
-#| msgid "DipTV - %(tournament)s Roll Call"
-msgid "Round %(round)s of %(tournament)s Roll Call - DipTV"
-msgstr "DipTV - %(tournament)s Recensement des joueurs"
-
-#: tournament/templates/rounds/roll_call.html
 #, python-format
 msgid "<b>Warning!</b> %(warning)s"
 msgstr ""
-
-#: tournament/templates/rounds/roll_call.html
-msgid "Players checked in"
-msgstr "Joueurs enregistrés"
-
-#: tournament/templates/rounds/roll_call.html
-#: tournament/templates/tournament_players/index_form.html
-msgid ""
-"If a player doesn't appear in the dropdown, you'll first have to add them to "
-"the database, which you can do from"
-msgstr ""
-"Si le joueur n'apparait pas dans le menu déroulant, il faut d'abord "
-"l'ajouterdans la base, ce que vous pouvez faire"
-
-#: tournament/templates/rounds/roll_call.html
-#, fuzzy
-#| msgid " players present."
-msgid "Mark all players as present"
-msgstr " joueurs présents."
 
 #: tournament/templates/rounds/roll_call.html
 #, fuzzy
@@ -5158,12 +5608,6 @@ msgid "Games in<br>Round %(round)s"
 msgstr "Ronde %(round)s"
 
 #: tournament/templates/rounds/seeded_games.html
-#, fuzzy, python-format
-#| msgid "Round %(round)s Views"
-msgid "Assign Powers for Round %(round)s of %(tournament)s - DipTV"
-msgstr "Vue d'ensemble de la Ronde %(round)s"
-
-#: tournament/templates/rounds/seeded_games.html
 msgid ""
 "Powers are being assigned at the board. You can optionally assign powers "
 "here, or send the board call out without them and enter them later."
@@ -5174,10 +5618,6 @@ msgstr ""
 msgid ""
 "To enter them later, use the \"Assign Powers\" link on the <a "
 "href=\"%(url)s\">round page</a>."
-msgstr ""
-
-#: tournament/templates/rounds/seeded_games.html
-msgid "* = Sandboxer"
 msgstr ""
 
 #: tournament/templates/rounds/seeded_games.html
@@ -5505,12 +5945,6 @@ msgid "%(tournament)s Best Countries - DipTV"
 msgstr "DipTV - %(tournament)s Meilleurs Pays"
 
 #: tournament/templates/tournaments/best_countries.html
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-msgid "Best Countries"
-msgstr "Meilleurs pays"
-
-#: tournament/templates/tournaments/best_countries.html
 #, fuzzy, python-format
 #| msgid "centre"
 msgid "1 centre"
@@ -5525,13 +5959,6 @@ msgstr "non classé"
 #: tournament/templates/tournaments/best_countries.html
 msgid "No results yet"
 msgstr ""
-
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-#, fuzzy, python-format
-#| msgid "DipTV - %(tournament)s"
-msgid "%(tournament)s - DipTV"
-msgstr "DipTV - %(tournament)s"
 
 #: tournament/templates/tournaments/detail.html
 msgid "Part of the following circuits:"
@@ -5614,35 +6041,6 @@ msgstr ""
 #: tournament/templates/tournaments/detail.html
 msgid "Multi-frame view"
 msgstr "Vue multi-images"
-
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-msgid "Final Standings"
-msgstr "Classement Final"
-
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-msgid "Current Standings"
-msgstr "Classement Actuel"
-
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-#, fuzzy
-#| msgid "Score Games"
-msgid "Score Graph"
-msgstr "Score des Parties"
-
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-#, fuzzy
-#| msgid "Scores"
-msgid "Team Scores"
-msgstr "Scores"
-
-#: tournament/templates/tournaments/detail.html
-#: tournament/templates/tournaments/view.html
-msgid "Game Summary"
-msgstr "Résumé de la partie"
 
 #: tournament/templates/tournaments/detail.html
 #: tournament/templates/tournaments/index.html
@@ -5763,24 +6161,6 @@ msgstr ""
 #: tournament/templates/tournaments/enter_prefs.html
 msgid "Player Country Preferences"
 msgstr "Préférences de pays pour les joueurs"
-
-#: tournament/templates/tournaments/enter_prefs.html
-#: tournament/templates/tournaments/player_entry.html
-msgid "DipTV"
-msgstr "DipTV"
-
-#: tournament/templates/tournaments/enter_prefs.html
-#: tournament/templates/tournaments/player_entry.html
-msgid ""
-"Enter the initial of each power, in order, from highest to lowest preference."
-msgstr ""
-"Entrez l'initiale de chaque pays dans l'ordre de vos préférences (de la plus "
-"haute à la plus basse)."
-
-#: tournament/templates/tournaments/enter_prefs.html
-#: tournament/templates/tournaments/player_entry.html
-msgid "Missing powers will be ranked equal last."
-msgstr "Les pays manquants seront classés derniers."
 
 #: tournament/templates/tournaments/enter_prefs.html
 #, fuzzy
@@ -5950,10 +6330,6 @@ msgid "Tournament news ticker"
 msgstr "Score pour le tournoi: "
 
 #: tournament/templates/tournaments/index.html
-msgid "DipTV - Diplomacy Tournament Visualiser"
-msgstr "DipTV - Visualisation de Torunoi de Diplomatie"
-
-#: tournament/templates/tournaments/index.html
 msgid "Tournaments:"
 msgstr "Tournois:"
 
@@ -6015,35 +6391,6 @@ msgstr "La ronde %(r_num)d de %(rounds)d est en cours."
 #| msgid "Top Board for the tournament"
 msgid "Back to the tournament"
 msgstr "Table Finale pour le tournoi"
-
-#: tournament/templates/tournaments/player_entry.html
-msgid "Player Data Entry"
-msgstr "Saisie des Données des Joueurs "
-
-#: tournament/templates/tournaments/player_entry.html
-#, python-format
-msgid " %(tournament)s Player Data Entry "
-msgstr "%(tournament)s Saisie des Données des Joueurs "
-
-#: tournament/templates/tournaments/player_entry.html
-msgid "Current Preferences"
-msgstr "Préférences actuelles"
-
-#: tournament/templates/tournaments/player_entry.html
-msgid "(Highest priority)"
-msgstr "(Priorité la plus haute)"
-
-#: tournament/templates/tournaments/player_entry.html
-msgid "Remaining power(s) (if any) equal lowest priority."
-msgstr "Pays restants (s'il y en a) avec priorité la plus basse."
-
-#: tournament/templates/tournaments/player_entry.html
-msgid "No power preference."
-msgstr "Pas de préférence pour les pays."
-
-#: tournament/templates/tournaments/player_entry.html
-msgid "Change Preferences"
-msgstr "Changement de Préférences"
 
 #: tournament/templates/tournaments/score_graph.html
 #, fuzzy, python-format
@@ -6132,39 +6479,6 @@ msgstr ""
 msgid "%(tournament)s Self-Check-In Control - DipTV"
 msgstr "DipTV - %(tournament)s Contrôle d'enregsitrement automatique"
 
-#: tournament/templates/tournaments/self_check_in_control.html
-msgid "Self-Check-In Control"
-msgstr "Contrôle d'enregistrement automatique"
-
-#: tournament/templates/tournaments/self_check_in_control.html
-msgid "Enable self-check-in"
-msgstr "Autoriser l'enregistrement automatique"
-
-#: tournament/templates/tournaments/self_check_in_control.html
-msgid ""
-"To allow players to check themselves in for a round, check the box for the "
-"round below. This will send all registered players an email with the URL of "
-"a page where they can check themselves in for the round."
-msgstr ""
-"Pour autoriser les joueurs à s'enregistrer pour une ronde, cocher la case ci-"
-"dessous. Cela enverra à tous les joueurs enregistrés un courriel avec l'URL "
-"de la page sur laquelle ils peuvent s'enregistrer pour la ronde."
-
-#: tournament/templates/tournaments/self_check_in_control.html
-msgid ""
-"You should only enable self-check-ins for a round shortly before the round "
-"is due to start, to avoid players checking themselves in but then not "
-"actually playing."
-msgstr ""
-"Vous ne devez autorisez l'enregistrement automatique juste avant le début de "
-"la ronde, pour éviter que les joueurs s'enregistrent mais ne jouent pas."
-
-#: tournament/templates/tournaments/team_scores.html
-#, fuzzy, python-format
-#| msgid "DipTV - %(tournament)s Scores"
-msgid "%(tournament)s Team Scores - DipTV"
-msgstr "DipTV - %(tournament)s Scores"
-
 #: tournament/templates/tournaments/team_scores.html
 #, fuzzy
 #| msgid "Final Scores"
@@ -6204,84 +6518,6 @@ msgstr "DipTV - %(tournament)s"
 #| msgid "Player"
 msgid "No players"
 msgstr "Joueur"
-
-#: tournament/templates/tournaments/upload_prefs.html
-#, fuzzy, python-format
-#| msgid "DipTV - %(tournament)s Upload Preferences CSV"
-msgid "%(tournament)s Upload Preferences CSV - DipTV"
-msgstr "DipTV - %(tournament)s Chargement des Préférences CSV"
-
-#: tournament/templates/tournaments/upload_prefs.html
-msgid "Upload Preferences CSV"
-msgstr "Chargement des Préférences CSV"
-
-#: tournament/templates/tournaments/view.html
-#, fuzzy
-#| msgid ""
-#| " (cycles between standings, game summary, and best country standings)"
-msgid ""
-" (cycles between standings, game summary, best country standings, and team "
-"scores)"
-msgstr ""
-" (cylces entre le classement, le résumé des ârties et le classmeent des "
-"meilleurs pays"
-
-#: tournament/templates/tournaments/view.html
-msgid " (cycles between standings, game summary, and best country standings)"
-msgstr ""
-" (cylces entre le classement, le résumé des ârties et le classmeent des "
-"meilleurs pays"
-
-#: tournament/templates/tournaments/view.html
-msgid "Cycle through game SC graphs"
-msgstr ""
-
-#: tournament/templates/tournaments/view.html
-#, python-format
-msgid "Game %(game)s Overview"
-msgstr "Aperçu de la Partie %(game)s"
-
-#: tournament/templates/tournaments/view.html
-#, fuzzy
-#| msgid " (cycles between SC chart, SC ownership, and latest position)"
-msgid " (cycles between SC chart, SC ownership, SC graph, and latest position)"
-msgstr ""
-" (cycles entre le tableau de décompte des centres, la possession des centres "
-"et la dernière position)"
-
-#: tournament/templates/tournaments/view.html
-#, python-format
-msgid "Game %(game)s Supply Centre Chart"
-msgstr "Partie %(game)s Tableau de décompte des centres"
-
-#: tournament/templates/tournaments/view.html
-#, python-format
-msgid "Game %(game)s Supply Centre Ownership"
-msgstr "Partie %(game)s Possesion des Centres"
-
-#: tournament/templates/tournaments/view.html
-msgid " (Not all tournaments record this info)"
-msgstr " (Tous les tournois n'ont pas cette information)"
-
-#: tournament/templates/tournaments/view.html
-#, fuzzy, python-format
-#| msgid "Game %(game)s Supply Centres"
-msgid "Game %(game)s Supply Centre Graph"
-msgstr "Partie %(game)s Centres"
-
-#: tournament/templates/tournaments/view.html
-#, python-format
-msgid "Game %(game)s Current Position"
-msgstr "Position Actuelle de la Partie %(game)s"
-
-#: tournament/templates/tournaments/view.html
-#, python-format
-msgid "No games in round %(n)s."
-msgstr "Pas de parties à la ronde %(n)s"
-
-#: tournament/templates/tournaments/view.html
-msgid "No rounds in tournament."
-msgstr "Pas de ronde dans le tournoi."
 
 #: tournament/tournament_player_views.py
 msgid "The preferences email failed to send."
@@ -6327,45 +6563,3 @@ msgstr ""
 #: visualiser/settings.py
 msgid "French"
 msgstr ""
-
-#: visualiser/templates/admin/base_site.html
-msgid "Diplomacy Tournament Visualiser admin"
-msgstr "Administrateur du Visualiseur de Tournoi de Diplomatie"
-
-#: visualiser/templates/admin/base_site.html
-msgid "Diplomacy Tournament administration"
-msgstr "Administration d'un tournoi de Diplomatie"
-
-#: visualiser/templates/admin/index.html
-#, python-format
-msgid "Models in the %(name)s application"
-msgstr "Modèles dans l'pplication %(name)s"
-
-#: visualiser/templates/admin/index.html
-#, python-format
-msgid "%(name)s"
-msgstr "%(name)s"
-
-#: visualiser/templates/admin/index.html
-msgid "Add"
-msgstr "Ajouter"
-
-#: visualiser/templates/admin/index.html
-msgid "You don't have permission to edit anything."
-msgstr "Vous n'avez pas la permission d'éditer."
-
-#: visualiser/templates/admin/index.html
-msgid "Recent Actions"
-msgstr "Actions récentes"
-
-#: visualiser/templates/admin/index.html
-msgid "My Actions"
-msgstr "Mes actions"
-
-#: visualiser/templates/admin/index.html
-msgid "None available"
-msgstr "Non disponible"
-
-#: visualiser/templates/admin/index.html
-msgid "Unknown content"
-msgstr "Contenu inconnu"
