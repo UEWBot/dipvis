@@ -54,6 +54,15 @@ class RoundViewTests(TestCase):
         self.assertEqual(name, 'a-pool-name-that-R12')
         self.assertLessEqual(len(name), Game.MAX_NAME_LENGTH)
 
+    def test_generate_game_name_skips_occupied_suffix(self):
+        pool = Pool(slug='gold', board_count=1)
+        used = {'gold-R2', 'gold-R2-2'}
+        self.assertEqual(_generate_game_name(2, pool, 1, used), 'gold-R2-3')
+
+    def test_generate_game_name_skips_occupied_suffix_without_pool(self):
+        used = {'R2GA', 'R2GA-2'}
+        self.assertEqual(_generate_game_name(2, None, 1, used), 'R2GA-3')
+
     def test_group_seeded_games_keeps_multiple_doublers_adjacent(self):
         tournament_players = list(self.t1.tournamentplayer_set.all()[:4])
         game_one = (None,
@@ -1934,6 +1943,64 @@ class RoundViewTests(TestCase):
         self.rp113.save(update_fields=['game_count'])
         self.t1.power_assignment = PowerAssignMethods.AUTO
         self.t1.save()
+
+    def test_seed_games_with_colliding_pool_prefixes(self):
+        """After a postponement distinct pools can truncate to the same game name."""
+        self.t1.seed_games = True
+        self.t1.save(update_fields=['seed_games'])
+        first = self.r11
+        second = Round.objects.create(tournament=self.t1, dias=first.dias,
+                                      scoring_system=first.scoring_system,
+                                      start=first.start + dt.timedelta(hours=4))
+        TournamentPlayer.objects.create(player=self.p14, tournament=self.t1)
+        RoundPlayer.objects.create(player=self.p14, the_round=first)
+        first.roundplayer_set.update(game_count=1)
+        players = list(first.roundplayer_set.order_by('pk').values_list('player_id', flat=True))
+        for player_id in players:
+            RoundPlayer.objects.create(player_id=player_id, the_round=second)
+        # One fixed-size pool and one variable-size pool in each round.
+        for r, letter in [(first, 'a'), (second, 'b')]:
+            fixed = Pool.objects.create(the_round=r, board_count=1, name=f'championship-pool-{letter}')
+            other = Pool.objects.create(the_round=r, name='Open')
+            r.roundplayer_set.filter(player_id__in=players[:7]).update(pool=fixed)
+            r.roundplayer_set.filter(player_id__in=players[7:]).update(pool=other)
+
+        self.client.login(username=self.USERNAME1, password=self.PWORD1)
+        url = reverse('create_seeded_games', args=(self.t1.pk, 1))
+        self.assertEqual(self.client.post(url, secure=True).status_code, 302)
+        original = first.game_set.get(pool__board_count=1)
+        self.assertEqual(original.name, 'championship-pool-R1')
+        first.start = second.start + dt.timedelta(hours=3)
+        first.save(update_fields=['start'])
+        self.assertEqual(second.number(), 1)
+        self.assertEqual(self.client.post(url, secure=True).status_code, 302)
+        new_game = second.game_set.get(pool__board_count=1)
+        self.assertEqual(new_game.name, 'championship-po-R1-2')
+        detail = self.client.get(original.get_absolute_url(), secure=True)
+        self.assertEqual(detail.context['game'], original)
+        self.assertEqual(len(set(self.t1.game_set().values_list('name', flat=True))), 4)
+        response = self.client.get(reverse('board_call_csv', args=(self.t1.pk, 1)), secure=True)
+        for game in second.game_set.all():
+            game.full_clean()
+            self.assertContains(response, f',{game.name},', count=7)
+
+    def test_seed_games_after_round_postponed(self):
+        """A round's number can change after its games have been named."""
+        self.client.login(username=self.USERNAME1, password=self.PWORD1)
+        url = reverse('create_seeded_games', args=(self.t3.pk, 1))
+        self.assertEqual(self.client.post(url, secure=True).status_code, 302)
+        original = self.r31.game_set.get()
+        self.assertEqual(original.name, 'R1GA')
+        self.r31.start = self.r32.start + dt.timedelta(hours=3)
+        self.r31.save(update_fields=['start'])
+        self.assertEqual(self.r32.number(), 1)
+        self.assertEqual(self.client.post(url, secure=True).status_code, 302)
+        new_game = self.r32.game_set.get()
+        self.assertEqual(new_game.name, 'R1GA-2')
+        self.assertEqual(self.t3.game_set().get(name=original.name), original)
+        # Replacing this round should free its own game name.
+        self.assertEqual(self.client.post(url, secure=True).status_code, 302)
+        self.assertEqual(self.r32.game_set.get().name, new_game.name)
 
     @patch('tournament.round_views._seed_games')
     def test_seed_games_and_powers_with_pools(self, mock_seed_games):
