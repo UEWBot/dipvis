@@ -20,7 +20,7 @@ Round Views for the Diplomacy Tournament Visualiser.
 
 import csv
 import logging
-from itertools import combinations
+from itertools import combinations, count
 
 import requests
 
@@ -511,14 +511,19 @@ def _group_seeded_games(games):
     return [game for group, _ in groups for game in group]
 
 
-def _generate_game_name(round_num, pool, i):
-    """Generate a default name for Game n in pool pool of round round_num"""
+def _generate_game_name(round_num, pool, i, used_names=()):
+    """Keep the default name unless another game in the tournament already uses it."""
     if pool is not None and pool.board_count == 1:
+        base = pool.slug
         round_name = f'-R{round_num}'
-        pool_name = pool.slug
-        pool_name = pool_name[:Game.MAX_NAME_LENGTH - len(round_name)]
-        return f'{pool_name}{round_name}'
-    return f'R{round_num}G{chr(ord("A") + i - 1)}'
+    else:
+        base = f'R{round_num}G{chr(ord("A") + i - 1)}'
+        round_name = ''
+    for attempt in count(1):
+        suffix = round_name if attempt == 1 else f'{round_name}-{attempt}'
+        name = base[:Game.MAX_NAME_LENGTH - len(suffix)] + suffix
+        if name not in used_names:
+            return name
 
 
 def _send_board_call_to_discord(the_round):
@@ -600,8 +605,13 @@ def _create_seeded_games(user, tournament, the_round, round_num):
         default_set = GameSet.objects.get(pk=1)
     issues_by_game = {}
     games = _group_seeded_games(_seed_games(tournament, the_round))
+    # Round numbers can change when start times move. This round's old games
+    # have already been deleted, so their names are available for reseeding.
+    used_names = set(tournament.game_set().order_by().values_list('name', flat=True))
     for n, (pool, game_players, issues) in enumerate(games, start=1):
-        new_game = Game.objects.create(name=_generate_game_name(round_num, pool, n),
+        name = _generate_game_name(round_num, pool, n, used_names)
+        used_names.add(name)
+        new_game = Game.objects.create(name=name,
                                        the_round=the_round,
                                        pool=pool,
                                        is_top_board=(pool is not None) and (pool.determines_top_rankings is not None),
