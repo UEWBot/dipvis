@@ -201,7 +201,7 @@ class UtilsTests(TestCase):
 
         archive_tournaments(dry_run=False)
 
-        mock_print.assert_called_with(f'Archiving util-archive-target {today.year}')
+        mock_print.assert_called_with(f'Archiving util-archive-target {t_archived.start_date.year}')
 
         t_archived.refresh_from_db()
         t_unpublished.refresh_from_db()
@@ -228,7 +228,7 @@ class UtilsTests(TestCase):
 
         archive_tournaments(dry_run=True)
 
-        mock_print.assert_called_with(f'Archiving util-archive-dry-run {today.year}')
+        mock_print.assert_called_with(f'Archiving util-archive-dry-run {t.start_date.year}')
 
         t.refresh_from_db()
         self.assertTrue(t.editable)

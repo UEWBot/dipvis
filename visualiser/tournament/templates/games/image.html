@@ -3,7 +3,43 @@
 
 {% block title %}{% blocktrans with game=image.game turn=image.turn_str %}{{ turn }} in {{ game }} - DipTV{% endblocktrans %}{% endblock title %}
 
+{% block style %}
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin: 0;
+    padding: min(0.5rem, 2vh);
+    height: 100vh;
+    height: 100dvh;
+}
+/* Reserve space for the position even when the footer wraps in a small frame. */
+#content {
+    flex: 1;
+    min-height: 60%;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+#content h1 {
+    font-size: clamp(1rem, min(5vw, 6vh), 2rem);
+    max-height: 30vh;
+    overflow: auto;
+    margin: 0 0 0.25em;
+    overflow-wrap: anywhere;
+}
+#content img {
+    place-self: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+#footer p {
+    margin: 0.25em 0 0;
+}
+</style>
+{% endblock style %}
+
 {% block content %}
 <h1><a href="{{ image.game.get_absolute_url }}">{% blocktrans with game=image.game turn=image.turn_str %}Game {{ game }}{% endblocktrans %}</a> <a href="{{ image.get_absolute_url }}">{{ image.turn_str }}</a></h1>
-<img src="{{ image.image.url }}" alt="{{ image.game }} {{ image.turn_str }}" style="max-width:100%; max-height:100%;">
+<img src="{{ image.image.url }}" alt="{{ image.game }} {{ image.turn_str }}">
 {% endblock content %}
